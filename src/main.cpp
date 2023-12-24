@@ -47,11 +47,11 @@ void setup() {
   delay(1000);
   strip.FadeIn(Colors.Green);  
 
-  /*delay(2000);
+  delay(2000);
   for (int f = 0; f <= 640; ++f) {
     strip.RainbowCycle(1, 256, 1.0 * f / LEDNUM, 1, 5);
   }
-  delay(1000);*/
+  delay(1000);
 
   actualColor = 4;
 
@@ -63,34 +63,55 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   
-  // /*
+   // /*
 
   // Rainbow color movement
   strip.RainbowCycle(768 * 10, 256, 640.00 / LEDNUM, 1, 10);
   for (int f = 0; f <= 640; ++f) {
     strip.RainbowCycle(1, (256 + f ) % 768,  (640.0 - f) / LEDNUM, 1, 5);
   }
-
   // */
 
-  ///*
+  // /*
   //FadeCrossColors
+  strip.Fill(Colors.Black, 10);
+  strip.FadeIn(ColorArr[actualColor]);
   for (int i = 0; i < 10; i++) {
     int nextColor = random(8) + 1;
     strip.FadeCrossColors(actualColor, nextColor, 3);
     actualColor = nextColor;
     delay(10000);
   }
-  
+  strip.FadeOut(ColorArr[actualColor]);
   // */
  
-
+  // /*
   int leds[] = {50,40,35,30,25,10,6,4};
   strip.VerticalRainbow(10000, sizeof(leds) / sizeof(leds[0]), leds, 256, 64, 1, 10 );
-
+  // */
 
   //scroll colors by 5
-  strip.Clear(Color.)
+  //strip.Clear(ColorArr[actualColor]);
+  for (int i = 0; i < 40; i++) {
+    actualColor = random(8) + 1;
+    for (int j = 0; j < 5; j++) {
+      strip.ScrollUp(false, ColorArr[actualColor]);
+      strip.Show();
+      delay(20);
+    }
+    
+  }
+
+  for (int i = 0; i < 10; i++) {
+    actualColor = random(8) + 1;
+    for (int j = 0; j < 5; j++) {
+      strip.ScrollUp(false, ColorArr[actualColor]);
+      strip.Show();
+      delay(100);
+    }
+    delay(4000);
+  }
+
   
 }
 

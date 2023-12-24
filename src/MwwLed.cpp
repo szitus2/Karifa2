@@ -254,6 +254,21 @@ void MwwLedStrip::FadeIn(Color col) {
     }
 }
 
+void MwwLedStrip::FadeOut(Color col) {
+    float scf = 100;
+    while (scf > 5 ) {
+        int sc = scf;
+        for (int pixel = 0; pixel < ledNum; pixel++) {
+            SetPixel(pixel, col.Scale(sc));
+        }
+        Show();
+        scf /= 1.03;
+    }
+    for (int pixel = 0; pixel < ledNum; pixel++) {
+      SetPixel(pixel, Colors.Black);
+    }
+}
+
 void MwwLedStrip::FadeCrossColors(int actualColor, int nextColor, int dela) {
     for (int i = 0; i <= 100; i++) {
       Color col = ColorArr[actualColor].ScaleTo(ColorArr[nextColor], i);

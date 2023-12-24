@@ -68,6 +68,7 @@ public:
     void KnightRider(int width, float spd, float focus, Color col);
     void Marquee(int width, Color col, int dela);
     void FadeIn(Color col);
+    void FadeOut(Color col);
     void FadeCrossColors(int actualColor, int nextColor, int dela);
     void FadeCrossColors(Color actualColor, Color nextColor, int dela);
     void Show();
