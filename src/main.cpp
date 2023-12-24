@@ -63,7 +63,7 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   
-  /*
+  // /*
 
   // Rainbow color movement
   strip.RainbowCycle(768 * 10, 256, 640.00 / LEDNUM, 1, 10);
@@ -73,10 +73,7 @@ void loop() {
 
   // */
 
-  int leds[] = {20,10,10,5,2,2,1};
-  strip.VerticalRainbow(10000, sizeof(leds) / sizeof(leds[0]), leds, 256, 64, 1, 10 );
-
-  /*
+  ///*
   //FadeCrossColors
   for (int i = 0; i < 10; i++) {
     int nextColor = random(8) + 1;
@@ -87,6 +84,14 @@ void loop() {
   
   // */
  
+
+  int leds[] = {50,40,35,30,25,10,6,4};
+  strip.VerticalRainbow(10000, sizeof(leds) / sizeof(leds[0]), leds, 256, 64, 1, 10 );
+
+
+  //scroll colors by 5
+  strip.Clear(Color.)
+  
 }
 
 void putLog(String s, bool lf ) {

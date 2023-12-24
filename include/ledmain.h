@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-#define LEDNUM 50
+#define LEDNUM 200
 #define PIN 18
 #define WifiWaitForConnection 40
 
