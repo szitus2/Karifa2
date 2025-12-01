@@ -140,6 +140,7 @@ Color MwwLedStrip::HueToColor(int hue) {
         case 2:
             return Color(val, 0, ~val);
     }
+    return Color(val, 0, ~val);
 }
 
 void MwwLedStrip::RainbowCycle(int frames, int startPixelHue, float pixelAdvance, int frameAdvance, int dly) {
@@ -240,33 +241,49 @@ void MwwLedStrip::Marquee(int width, Color col, int dela) {
 }
 
 void MwwLedStrip::FadeIn(Color col) {
-    float scf = 1;
+    FadeIn(col, 1.03, 0);
+}
+
+void MwwLedStrip::FadeIn(Color col, float fact, int dela) {
+    float scf = 10;
     while (scf < 100 ) {
         int sc = scf;
         for (int pixel = 0; pixel < ledNum; pixel++) {
             SetPixel(pixel, col.Scale(sc));
         }
         Show();
-        scf *= 1.03;
+        scf *= fact;
+        delay(dela);
     }
     for (int pixel = 0; pixel < ledNum; pixel++) {
       SetPixel(pixel, col);
     }
+    Show();
+    delay(dela);
 }
 
 void MwwLedStrip::FadeOut(Color col) {
+    FadeOut(col, 1.03, 0);
+}
+
+void MwwLedStrip::FadeOut(Color col, float fact, int dela) {
     float scf = 100;
-    while (scf > 5 ) {
+    while (scf > 10 ) {
         int sc = scf;
         for (int pixel = 0; pixel < ledNum; pixel++) {
             SetPixel(pixel, col.Scale(sc));
         }
         Show();
-        scf /= 1.03;
+        scf /= fact;
+        delay(dela);
     }
+    /*
     for (int pixel = 0; pixel < ledNum; pixel++) {
       SetPixel(pixel, Colors.Black);
     }
+    Show();
+    */
+    delay(dela);
 }
 
 void MwwLedStrip::FadeCrossColors(int actualColor, int nextColor, int dela) {
@@ -285,6 +302,35 @@ void MwwLedStrip::FadeCrossColors(Color actualColor, Color nextColor, int dela) 
       delay(dela);
       Show();
     } 
+}
+
+void MwwLedStrip::AlterFade(Color col, float fact, float min, bool even) {
+    float scf = min;
+    while (scf < 100 ) {
+        int sc = scf;
+        for (int pixel = 0; pixel < ledNum; pixel++) {
+            if (even) {
+                sc = pixel % 2 == 0 ? scf : 100 + min - scf;
+            }
+            else {
+                sc = pixel % 2 == 1 ? scf : 100 + min - scf;
+            }
+            SetPixel(pixel, col.Scale(sc));
+        }
+        Show();
+        scf *= fact;
+    }
+    Color c = Colors.Black;
+    for (int pixel = 0; pixel < ledNum; pixel++) {
+      if (even) {
+        c = pixel % 2 == 0 ? col : Colors.Black;
+      }
+      else {
+        c = pixel % 2 == 1 ? col : Colors.Black;
+      }
+      SetPixel(pixel, c);
+    }
+    Show();
 }
 
 void MwwLedStrip::Show() {
