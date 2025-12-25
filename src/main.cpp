@@ -65,9 +65,10 @@ void loop() {
 
 
   //Only warm white alternating odd/even fade in / fade out for 2025
-  strip.AlterFade(Color(255, 150, 30), 1.005, 2, false);
+  const Color ww = Color(255, 100, 10);
+  strip.AlterFade(ww, 1.005, 2, false);
   delay(1000);
-  strip.AlterFade(Color(255, 150, 30), 1.005, 2, true);
+  strip.AlterFade(ww, 1.005, 2, true);
   delay(1000);
   return;
 
